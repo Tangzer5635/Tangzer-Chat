@@ -57,8 +57,11 @@ public class CallController {
         if (!stun.isEmpty()) {
             servers.add(new CallDtos.IceServer(stun, null, null));
         }
-        if (!turnUrl.isBlank()) {
-            servers.add(new CallDtos.IceServer(List.of(turnUrl.strip()), turnUsername, turnCredential));
+        // Plusieurs URL possibles, séparées par des virgules : en 4G, certains
+        // opérateurs filtrent l'UDP, d'où l'intérêt de proposer aussi TURN sur TCP.
+        List<String> turn = Arrays.stream(turnUrl.split(",")).map(String::strip).filter(s -> !s.isEmpty()).toList();
+        if (!turn.isEmpty()) {
+            servers.add(new CallDtos.IceServer(turn, turnUsername, turnCredential));
         }
         this.iceServers = List.copyOf(servers);
     }

@@ -92,7 +92,7 @@ sont sur des réseaux différents (4G, autre box), il faut parfois un relais **T
 
 ```bash
 # dans .env
-WEBRTC_TURN_URL=turn:IP_DE_LA_MACHINE:3478
+WEBRTC_TURN_URL=turn:IP_DE_LA_MACHINE:3478?transport=udp,turn:IP_DE_LA_MACHINE:3478?transport=tcp
 TURN_PASSWORD=un-mot-de-passe
 ```
 
